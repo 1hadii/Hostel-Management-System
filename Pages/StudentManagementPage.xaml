@@ -1,0 +1,187 @@
+<Page x:Class="HostelManagementSystem.Pages.StudentManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Student Management">
+    
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Grid Margin="0,0,0,20">
+            <TextBlock Text="Student Management" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="#333" HorizontalAlignment="Center"/>
+        </Grid>
+        
+        <!-- Student Form -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Student Information" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,20" Foreground="#333"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- First Row -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+                        <Label Content="Name:" FontWeight="SemiBold"/>
+                        <TextBox Name="NameTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
+                        <Label Content="Date of Birth:" FontWeight="SemiBold"/>
+                        <DatePicker Name="DOBDatePicker" Margin="5" Padding="10"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="5">
+                        <Label Content="Gender:" FontWeight="SemiBold"/>
+                        <ComboBox Name="GenderComboBox" Style="{StaticResource ModernComboBoxStyle}">
+                            <ComboBoxItem Content="Male"/>
+                            <ComboBoxItem Content="Female"/>
+                            <ComboBoxItem Content="Other"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <!-- Second Row -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
+                        <Label Content="Contact:" FontWeight="SemiBold"/>
+                        <TextBox Name="ContactTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
+                        <Label Content="Admission Date:" FontWeight="SemiBold"/>
+                        <DatePicker Name="AdmissionDatePicker" Margin="5" Padding="10"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="1" Grid.Column="2" Margin="5">
+                        <Label Content="Assigned Room:" FontWeight="SemiBold"/>
+                        <ComboBox Name="RoomComboBox" Style="{StaticResource ModernComboBoxStyle}" DisplayMemberPath="RoomNo"/>
+                    </StackPanel>
+                    
+                    <!-- Third Row -->
+                    <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="5">
+                        <Label Content="Address:" FontWeight="SemiBold"/>
+                        <TextBox Name="AddressTextBox" Style="{StaticResource ModernTextBoxStyle}" 
+                                 Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           HorizontalAlignment="Left" Margin="0,20,0,0">
+                    <Button Name="AddButton" Content="Add Student" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="AddButton_Click"/>
+                    <Button Name="EditButton" Content="Edit Student" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="EditButton_Click"/>
+                    <Button Name="DeleteButton" Content="Delete Student" 
+                            Style="{StaticResource DangerButtonStyle}" 
+                            Click="DeleteButton_Click"/>
+                    <Button Name="ClearButton" Content="Clear Form" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="ClearButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Students List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Students List" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,15" Foreground="#333"/>
+                
+                <!-- Search Bar -->
+                <Grid Grid.Row="1" Margin="0,0,0,15">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox Name="SearchTextBox" 
+                             Grid.Column="0"
+                             Style="{StaticResource ModernTextBoxStyle}"
+                             TextChanged="SearchTextBox_TextChanged"
+                             Margin="0,0,10,0">
+                        <TextBox.Resources>
+                            <Style TargetType="{x:Type Border}">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </TextBox.Resources>
+                    </TextBox>
+                    
+                    <TextBlock Grid.Column="0" 
+                               Text="🔍 Search by ID, Name, Contact, Room, or Address..." 
+                               Foreground="#999"
+                               FontSize="14"
+                               IsHitTestVisible="False"
+                               Margin="15,12,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchTextBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    
+                    <Button Name="ClearSearchButton" 
+                            Grid.Column="1"
+                            Content="Clear"
+                            Style="{StaticResource ModernButtonStyle}"
+                            Click="ClearSearchButton_Click"
+                            Width="80"/>
+                </Grid>
+                
+                <DataGrid Grid.Row="2" Name="StudentsDataGrid" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionChanged="StudentsDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="150"/>
+                        <DataGridTextColumn Header="DOB" Binding="{Binding DateOfBirth, StringFormat=dd/MM/yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Gender" Binding="{Binding Gender}" Width="80"/>
+                        <DataGridTextColumn Header="Contact" Binding="{Binding Contact}" Width="120"/>
+                        <DataGridTextColumn Header="Address" Binding="{Binding Address}" Width="200"/>
+                        <DataGridTextColumn Header="Admission Date" Binding="{Binding AdmissionDate, StringFormat=dd/MM/yyyy}" Width="120"/>
+                        <DataGridTextColumn Header="Room" Binding="{Binding AssignedRoom}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

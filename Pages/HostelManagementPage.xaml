@@ -1,0 +1,109 @@
+<Page x:Class="HostelManagementSystem.Pages.HostelManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Hostel Management">
+    
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Grid Margin="0,0,0,20">
+            <TextBlock Text="Hostel Management" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="#333" HorizontalAlignment="Center"/>
+        </Grid>
+        
+        <!-- Hostel Form -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Hostel Information" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,20" Foreground="#333"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <Label Content="Hostel Name:" FontWeight="SemiBold"/>
+                        <TextBox Name="HostelNameTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <Label Content="Location:" FontWeight="SemiBold"/>
+                        <TextBox Name="LocationTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <Label Content="Warden:" FontWeight="SemiBold"/>
+                        <ComboBox Name="WardenComboBox" Style="{StaticResource ModernComboBoxStyle}">
+                            <ComboBoxItem Content="Mr. Rajesh Kumar"/>
+                            <ComboBoxItem Content="Ms. Priya Sharma"/>
+                            <ComboBoxItem Content="Dr. Anil Gupta"/>
+                            <ComboBoxItem Content="Mrs. Sunita Singh"/>
+                            <ComboBoxItem Content="Mr. Vikash Patel"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           HorizontalAlignment="Left" Margin="0,20,0,0">
+                    <Button Name="AddButton" Content="Add Hostel" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="AddButton_Click"/>
+                    <Button Name="EditButton" Content="Edit Hostel" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="EditButton_Click"/>
+                    <Button Name="DeleteButton" Content="Delete Hostel" 
+                            Style="{StaticResource DangerButtonStyle}" 
+                            Click="DeleteButton_Click"/>
+                    <Button Name="ClearButton" Content="Clear Form" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="ClearButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Hostels List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Hostels List" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,15" Foreground="#333"/>
+                
+                <DataGrid Grid.Row="1" Name="HostelsDataGrid" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionChanged="HostelsDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Hostel Name" Binding="{Binding Name}" Width="200"/>
+                        <DataGridTextColumn Header="Location" Binding="{Binding Location}" Width="250"/>
+                        <DataGridTextColumn Header="Warden" Binding="{Binding Warden}" Width="200"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,138 @@
+<Page x:Class="HostelManagementSystem.Pages.FeeManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:HostelManagementSystem.Pages"
+      Title="Fee Management">
+    
+    <Page.Resources>
+        <local:BoolToStatusConverter x:Key="BoolToStatusConverter"/>
+    </Page.Resources>
+    
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,30">
+            <TextBlock Text="Fee Management" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="#333" HorizontalAlignment="Center"/>
+        </Grid>
+        
+        <!-- Fee Form -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Fee Information" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,20" Foreground="#333"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- First Row -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+                        <Label Content="Student Name:" FontWeight="SemiBold"/>
+                        <ComboBox Name="StudentComboBox" Style="{StaticResource ModernComboBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
+                        <Label Content="Amount ($):" FontWeight="SemiBold"/>
+                        <TextBox Name="AmountTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="5">
+                        <Label Content="Due Date:" FontWeight="SemiBold"/>
+                        <DatePicker Name="DueDatePicker" Margin="5" Padding="10"/>
+                    </StackPanel>
+                    
+                    <!-- Second Row -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
+                        <Label Content="Payment Status:" FontWeight="SemiBold"/>
+                        <ComboBox Name="StatusComboBox" Style="{StaticResource ModernComboBoxStyle}">
+                            <ComboBoxItem Content="Pending"/>
+                            <ComboBoxItem Content="Paid"/>
+                            <ComboBoxItem Content="Overdue"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           HorizontalAlignment="Left" Margin="0,20,0,0">
+                    <Button Name="AddButton" Content="Add Fee Record" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="AddButton_Click"/>
+                    <Button Name="RecordPaymentButton" Content="Record Payment" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="RecordPaymentButton_Click"/>
+                    <Button Name="EditButton" Content="Edit Record" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="EditButton_Click"/>
+                    <Button Name="DeleteButton" Content="Delete Record" 
+                            Style="{StaticResource DangerButtonStyle}" 
+                            Click="DeleteButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Fees List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Fee Records" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,15" Foreground="#333"/>
+                
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                    <Label Content="Sort By:" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <ComboBox Name="SortComboBox" Width="200" 
+                              Style="{StaticResource ModernComboBoxStyle}"
+                              SelectionChanged="SortComboBox_SelectionChanged">
+                        <ComboBoxItem Content="All Records" IsSelected="True"/>
+                        <ComboBoxItem Content="Pending Fees Only"/>
+                        <ComboBoxItem Content="Paid Fees Only"/>
+                        <ComboBoxItem Content="Overdue Fees Only"/>
+                    </ComboBox>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="2" Name="FeesDataGrid" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionChanged="FeesDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Student Name" Binding="{Binding StudentName}" Width="150"/>
+                        <DataGridTextColumn Header="Amount ($)" Binding="{Binding Amount, StringFormat=N2}" Width="100"/>
+                        <DataGridTextColumn Header="Due Date" Binding="{Binding DueDate, StringFormat=dd/MM/yyyy}" Width="100"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding IsPaid, Converter={StaticResource BoolToStatusConverter}}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

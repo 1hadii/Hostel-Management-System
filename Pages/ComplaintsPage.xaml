@@ -1,0 +1,138 @@
+<Page x:Class="HostelManagementSystem.Pages.ComplaintsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Complaints">
+    
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Grid Margin="0,0,0,20">
+            <TextBlock Text="Complaints Management" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="#333" HorizontalAlignment="Center"/>
+        </Grid>
+        
+        <!-- Complaint Form -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Complaint Information" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,20" Foreground="#333"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- First Row -->
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+                        <Label Content="Student Name:" FontWeight="SemiBold"/>
+                        <ComboBox Name="StudentComboBox" Style="{StaticResource ModernComboBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
+                        <Label Content="Status:" FontWeight="SemiBold"/>
+                        <ComboBox Name="StatusComboBox" Style="{StaticResource ModernComboBoxStyle}">
+                            <ComboBoxItem Content="Pending"/>
+                            <ComboBoxItem Content="In Progress"/>
+                            <ComboBoxItem Content="Resolved"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="5">
+                        <Label Content="Date Submitted:" FontWeight="SemiBold"/>
+                        <DatePicker Name="DateSubmittedPicker" Margin="5" Padding="10"/>
+                    </StackPanel>
+                    
+                    <!-- Second Row -->
+                    <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
+                        <Label Content="Resolved Date:" FontWeight="SemiBold"/>
+                        <DatePicker Name="ResolvedDatePicker" Margin="5" Padding="10" IsEnabled="False"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="5">
+                        <TextBox Name="DescriptionTextBox" Style="{StaticResource ModernTextBoxStyle}" 
+                                 Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           HorizontalAlignment="Left" Margin="0,20,0,0">
+                    <Button Name="AddButton" Content="Add Complaint" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="AddButton_Click"/>
+                    <Button Name="UpdateStatusButton" Content="Update Status" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="UpdateStatusButton_Click"/>
+                    <Button Name="EditButton" Content="Edit Complaint" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="EditButton_Click"/>
+                    <Button Name="DeleteButton" Content="Delete Complaint" 
+                            Style="{StaticResource DangerButtonStyle}" 
+                            Click="DeleteButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Complaints List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Complaints List" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,15" Foreground="#333"/>
+                
+                <!-- Sorting ComboBox -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+                    <Label Content="Filter by Status:" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <ComboBox Name="SortComboBox" Width="200" Style="{StaticResource ModernComboBoxStyle}"
+                              SelectionChanged="SortComboBox_SelectionChanged">
+                        <ComboBoxItem Content="All Records" IsSelected="True"/>
+                        <ComboBoxItem Content="Pending Only"/>
+                        <ComboBoxItem Content="In Progress Only"/>
+                        <ComboBoxItem Content="Resolved Only"/>
+                    </ComboBox>
+                </StackPanel>
+                
+                <DataGrid Grid.Row="2" Name="ComplaintsDataGrid" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionChanged="ComplaintsDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Student ID" Binding="{Binding StudentId}" Width="90"/>
+                        <DataGridTextColumn Header="Student Name" Binding="{Binding StudentName}" Width="150"/>
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="280"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+                        <DataGridTextColumn Header="Date Submitted" Binding="{Binding DateSubmitted, StringFormat=dd/MM/yyyy}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>

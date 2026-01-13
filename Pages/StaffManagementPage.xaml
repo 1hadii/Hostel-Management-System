@@ -1,0 +1,111 @@
+<Page x:Class="HostelManagementSystem.Pages.StaffManagementPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Staff Management">
+    
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <Grid Margin="0,0,0,20">
+            <TextBlock Text="Staff Management" 
+                       FontSize="28" FontWeight="Bold" 
+                       Foreground="#333" HorizontalAlignment="Center"/>
+        </Grid>
+        
+        <!-- Staff Form -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Staff Information" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,20" Foreground="#333"/>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <Label Content="Name:" FontWeight="SemiBold"/>
+                        <TextBox Name="NameTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <Label Content="Role:" FontWeight="SemiBold"/>
+                        <ComboBox Name="RoleComboBox" Style="{StaticResource ModernComboBoxStyle}">
+                            <ComboBoxItem Content="Warden"/>
+                            <ComboBoxItem Content="Assistant Warden"/>
+                            <ComboBoxItem Content="Security Guard"/>
+                            <ComboBoxItem Content="Cleaner"/>
+                            <ComboBoxItem Content="Cook"/>
+                            <ComboBoxItem Content="Maintenance"/>
+                            <ComboBoxItem Content="Office Staff"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <Label Content="Contact:" FontWeight="SemiBold"/>
+                        <TextBox Name="ContactTextBox" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Buttons -->
+                <StackPanel Grid.Row="2" Orientation="Horizontal" 
+                           HorizontalAlignment="Left" Margin="0,20,0,0">
+                    <Button Name="AddButton" Content="Add Staff" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="AddButton_Click"/>
+                    <Button Name="EditButton" Content="Edit Staff" 
+                            Style="{StaticResource PrimaryButtonStyle}" 
+                            Click="EditButton_Click"/>
+                    <Button Name="DeleteButton" Content="Delete Staff" 
+                            Style="{StaticResource DangerButtonStyle}" 
+                            Click="DeleteButton_Click"/>
+                    <Button Name="ClearButton" Content="Clear Form" 
+                            Style="{StaticResource ModernButtonStyle}" 
+                            Click="ClearButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Staff List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}" Margin="0,20,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="Staff List" 
+                           FontSize="18" FontWeight="SemiBold" 
+                           Margin="0,0,0,15" Foreground="#333"/>
+                
+                <DataGrid Grid.Row="1" Name="StaffDataGrid" 
+                          AutoGenerateColumns="False" 
+                          CanUserAddRows="False"
+                          AlternatingRowBackground="#F5F5F5"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          SelectionChanged="StaffDataGrid_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+                        <DataGridTextColumn Header="Role" Binding="{Binding Role}" Width="150"/>
+                        <DataGridTextColumn Header="Contact" Binding="{Binding Contact}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
